@@ -1,0 +1,9 @@
+{
+  "description": "documents a current limit: one flat scope, so two loops cannot both declare i",
+  "source": "tests/cases/limit_no_block_scope.mc",
+  "category": "semantic_error",
+  "kind": "semantic_error",
+  "stderr_contains": [
+    "line 2: variable 'i' already declared"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "unary minus and logical not, including nesting",
+  "source": "tests/cases/arith_unary.mc",
+  "category": "arithmetic",
+  "kind": "ok",
+  "output": [
+    "-5",
+    "5",
+    "7",
+    "1",
+    "0",
+    "1",
+    "4"
+  ]
+}

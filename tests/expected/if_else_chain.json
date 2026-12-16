@@ -1,0 +1,12 @@
+{
+  "description": "else-if chains pick exactly one branch",
+  "source": "tests/cases/if_else_chain.mc",
+  "category": "conditionals",
+  "kind": "ok",
+  "output": [
+    "10",
+    "11",
+    "12",
+    "13"
+  ]
+}

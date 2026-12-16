@@ -1,0 +1,14 @@
+{
+  "description": "existing tests/test1.mc sample",
+  "source": "tests/test1.mc",
+  "category": "samples",
+  "kind": "ok",
+  "output": [
+    "8",
+    "1",
+    "10",
+    "0",
+    "1",
+    "2"
+  ]
+}

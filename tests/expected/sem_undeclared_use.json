@@ -1,0 +1,9 @@
+{
+  "description": "using a variable that was never declared",
+  "source": "tests/cases/sem_undeclared_use.mc",
+  "category": "semantic_error",
+  "kind": "semantic_error",
+  "stderr_contains": [
+    "Semantic error at line 1: variable 'x' used before declaration"
+  ]
+}

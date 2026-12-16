@@ -1,0 +1,21 @@
+{
+  "description": "2 + 3 * 4 folds to one constant and its inputs are removed",
+  "source": "tests/cases/opt_fold_expression.mc",
+  "category": "optimizer",
+  "kind": "ok",
+  "output": [
+    "14"
+  ],
+  "optimizer": {
+    "folded": 2,
+    "eliminated": 4
+  },
+  "ir_instructions": 8,
+  "optimized_ir_instructions": 4,
+  "optimized_ir": [
+    "  t4 = 14",
+    "  a = t4",
+    "  t5 = a",
+    "  print t5"
+  ]
+}

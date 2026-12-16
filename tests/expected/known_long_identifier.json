@@ -1,0 +1,7 @@
+{
+  "description": "a 100-character variable name should work like any other name",
+  "source": "tests/cases/known_long_identifier.mc",
+  "category": "known_issue",
+  "kind": "ok",
+  "output": ["3"]
+}

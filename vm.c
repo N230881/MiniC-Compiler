@@ -3,12 +3,15 @@
 #include <string.h>
 #include "vm.h"
 #include "ops.h"
+#include "minic_limits.h"
 
 #define MAX_TEMPS 4096
 #define MAX_VARS 256
 
-typedef struct { char name[64]; int val; } Var;
-
+typedef struct {
+    char name[IDENT_CAPACITY];
+    int val;
+} Var;
 static int findVar(Var *vars, int count, const char *name) {
     for (int i = 0; i < count; i++)
         if (strcmp(vars[i].name, name) == 0) return i;

@@ -1,0 +1,15 @@
+{
+  "description": "relational and equality operators yield 1 or 0",
+  "source": "tests/cases/arith_comparisons.mc",
+  "category": "arithmetic",
+  "kind": "ok",
+  "output": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "1",
+    "0",
+    "1"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "&& binds tighter than ||; results are 0 or 1",
+  "source": "tests/cases/arith_logical.mc",
+  "category": "arithmetic",
+  "kind": "ok",
+  "output": [
+    "0",
+    "1",
+    "0",
+    "1",
+    "0",
+    "1",
+    "1"
+  ]
+}

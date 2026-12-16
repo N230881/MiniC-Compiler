@@ -1,0 +1,5 @@
+
+minicompiler.exe
+__pycache__/
+*.pyc
+step15-results.txt

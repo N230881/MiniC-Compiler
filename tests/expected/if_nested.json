@@ -1,0 +1,11 @@
+{
+  "description": "nested ifs; else binds to the nearest if",
+  "source": "tests/cases/if_nested.mc",
+  "category": "conditionals",
+  "kind": "ok",
+  "output": [
+    "2",
+    "5",
+    "7"
+  ]
+}

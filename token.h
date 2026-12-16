@@ -1,6 +1,6 @@
 #ifndef TOKEN_H
 #define TOKEN_H
-
+#include "minic_limits.h"
 typedef enum {
     TOK_NUM, TOK_IDENT,
     TOK_PLUS, TOK_MINUS, TOK_STAR, TOK_SLASH, TOK_PERCENT,
@@ -13,7 +13,7 @@ typedef enum {
 
 typedef struct {
     TokenType type;
-    char text[64];
+    char text[IDENT_CAPACITY];
     int ival;
     int line;
 } Token;

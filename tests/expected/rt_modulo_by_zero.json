@@ -1,0 +1,12 @@
+{
+  "description": "modulo by a zero variable",
+  "source": "tests/cases/rt_modulo_by_zero.mc",
+  "category": "runtime_error",
+  "kind": "error",
+  "exit_code": 1,
+  "stopped_in": "OUTPUT",
+  "output": [],
+  "stderr_contains": [
+    "Runtime error: mod by zero"
+  ]
+}

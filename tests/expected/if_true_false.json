@@ -1,0 +1,10 @@
+{
+  "description": "if without else, true and false conditions",
+  "source": "tests/cases/if_true_false.mc",
+  "category": "conditionals",
+  "kind": "ok",
+  "output": [
+    "1",
+    "3"
+  ]
+}

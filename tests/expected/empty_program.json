@@ -1,0 +1,7 @@
+{
+  "description": "an empty file compiles and prints nothing",
+  "source": "tests/cases/empty_program.mc",
+  "category": "programs",
+  "kind": "ok",
+  "output": []
+}

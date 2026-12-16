@@ -1,0 +1,11 @@
+{
+  "description": "every semantic error is reported, not just the first",
+  "source": "tests/cases/sem_multiple_errors.mc",
+  "category": "semantic_error",
+  "kind": "semantic_error",
+  "stderr_contains": [
+    "line 2: variable 'b' used before declaration",
+    "line 3: variable 'c' assigned before declaration",
+    "line 4: variable 'a' already declared"
+  ]
+}

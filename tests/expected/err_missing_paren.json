@@ -1,0 +1,11 @@
+{
+  "description": "if condition without the closing )",
+  "source": "tests/cases/err_missing_paren.mc",
+  "category": "syntax_error",
+  "kind": "error",
+  "exit_code": 1,
+  "stopped_in": "AST",
+  "stderr_contains": [
+    "Parse error at line 2"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "description": "while loop sums 0..9 and a while that never runs",
+  "source": "tests/cases/loop_while.mc",
+  "category": "loops",
+  "kind": "ok",
+  "output": [
+    "45",
+    "10"
+  ]
+}

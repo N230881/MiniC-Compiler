@@ -1,0 +1,11 @@
+{
+  "description": "1 / 0 with constants is caught by the VM during execution",
+  "source": "tests/cases/rt_constant_division_by_zero.mc",
+  "category": "runtime_error",
+  "kind": "error",
+  "exit_code": 1,
+  "stopped_in": "OUTPUT",
+  "stderr_contains": [
+    "division by zero"
+  ]
+}

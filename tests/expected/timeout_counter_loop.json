@@ -1,0 +1,7 @@
+{
+  "description": "a loop whose condition never becomes false",
+  "source": "tests/cases/timeout_counter_loop.mc",
+  "category": "timeout",
+  "kind": "timeout",
+  "timeout_seconds": 2
+}

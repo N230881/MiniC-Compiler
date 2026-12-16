@@ -1,0 +1,11 @@
+{
+  "description": "an unknown character stops the lexer",
+  "source": "tests/cases/err_lexer_bad_char.mc",
+  "category": "lexer_error",
+  "kind": "error",
+  "exit_code": 1,
+  "stopped_in": "TOKENS",
+  "stderr_contains": [
+    "Lexer error: unexpected character '@' at line 1"
+  ]
+}

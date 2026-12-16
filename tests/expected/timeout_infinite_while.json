@@ -1,0 +1,7 @@
+{
+  "description": "a loop that never ends is stopped by the runner's timeout",
+  "source": "tests/cases/timeout_infinite_while.mc",
+  "category": "timeout",
+  "kind": "timeout",
+  "timeout_seconds": 2
+}

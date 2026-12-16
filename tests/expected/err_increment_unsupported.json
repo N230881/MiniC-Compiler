@@ -1,0 +1,11 @@
+{
+  "description": "i++ is not part of MiniC",
+  "source": "tests/cases/err_increment_unsupported.mc",
+  "category": "syntax_error",
+  "kind": "error",
+  "exit_code": 1,
+  "stopped_in": "AST",
+  "stderr_contains": [
+    "Parse error at line 2"
+  ]
+}

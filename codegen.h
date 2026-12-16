@@ -1,6 +1,9 @@
 #ifndef CODEGEN_H
 #define CODEGEN_H
 #include "ast.h"
+#include "minic_limits.h"
+
+
 
 typedef enum {
     OP_LOADCONST,     /* dst = ival */
@@ -17,7 +20,7 @@ typedef enum {
 typedef struct {
     OpCode op;
     int dst, src1, src2;   /* temp register indices, -1 if unused */
-    char varname[64];
+    char varname[IDENT_CAPACITY];
     int ival;
     char opstr[3];
     int label;

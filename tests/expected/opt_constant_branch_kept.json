@@ -1,0 +1,18 @@
+{
+  "description": "a constant condition is folded but the branch and its dead block stay (no branch folding)",
+  "source": "tests/cases/opt_constant_branch_kept.mc",
+  "category": "optimizer",
+  "kind": "ok",
+  "output": [
+    "6"
+  ],
+  "optimizer": {
+    "folded": 1,
+    "eliminated": 2
+  },
+  "optimized_ir_contains": [
+    "t2 = 0",
+    "if_false t2 goto L0",
+    "print t3"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "declaration with no value after =",
+  "source": "tests/cases/err_missing_expression.mc",
+  "category": "syntax_error",
+  "kind": "error",
+  "exit_code": 1,
+  "stopped_in": "AST",
+  "stderr_contains": [
+    "Parse error at line 1",
+    "';'"
+  ]
+}

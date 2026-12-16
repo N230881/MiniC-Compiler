@@ -2,17 +2,135 @@ import streamlit as st
 import subprocess
 import tempfile
 import os
-import stat
-st.set_page_config(page_title="MiniC Compiler", layout="wide")
-COMPILER_PATH = os.path.join(os.path.dirname(__file__), "minicompiler")
-if os.path.exists(COMPILER_PATH):
-    os.chmod(COMPILER_PATH, stat.S_IRWXU)
-st.title("🛠️ MiniC Compiler — Web Interface")
-st.caption("A custom C-like language compiled through 4 real stages: Lexer → Parser → Semantic Analyzer → Code Generator, then executed.")
+import glob
+import hashlib
 
-DEFAULT_CODE = """int a = 2 + 3 * 4;   // constant folding will pre-compute this to 14
-int unused = 100 + 200;  // dead code elimination will remove this work
+# --------------------------------------------------
+# 1. Page configuration
+# --------------------------------------------------
+
+st.set_page_config(
+    page_title="MiniC Compiler",
+    page_icon="⚙️",
+    layout="wide"
+)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+# --------------------------------------------------
+# 2. Find compiler source files
+# --------------------------------------------------
+
+SOURCE_FILES = sorted(
+    glob.glob(os.path.join(BASE_DIR, "*.c"))
+)
+
+HEADER_FILES = sorted(
+    glob.glob(os.path.join(BASE_DIR, "*.h"))
+)
+
+
+# --------------------------------------------------
+# 3. Detect changes in compiler source code
+# --------------------------------------------------
+
+def source_hash():
+    digest = hashlib.sha256()
+
+    for path in SOURCE_FILES + HEADER_FILES:
+        digest.update(os.path.basename(path).encode())
+
+        with open(path, "rb") as file:
+            digest.update(file.read())
+
+    return digest.hexdigest()
+
+
+# --------------------------------------------------
+# 4. Automatically build compiler on Linux
+# --------------------------------------------------
+
+@st.cache_resource
+def build_linux_compiler(version):
+
+    if not SOURCE_FILES:
+        raise RuntimeError("No C source files found.")
+
+    build_dir = tempfile.mkdtemp(prefix="minic_build_")
+
+    compiler_path = os.path.join(
+        build_dir, "minicompiler"
+    )
+
+    result = subprocess.run(
+        [
+            "gcc",
+            "-Wall",
+            "-Wextra",
+            "-O2",
+            "-o",
+            compiler_path
+        ] + SOURCE_FILES,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        cwd=BASE_DIR
+    )
+
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr)
+
+    return compiler_path
+
+
+# --------------------------------------------------
+# 5. Select compiler based on operating system
+# --------------------------------------------------
+
+try:
+
+    if os.name == "nt":
+
+        COMPILER_PATH = os.path.join(
+            BASE_DIR, "minicompiler.exe"
+        )
+
+    else:
+
+        COMPILER_PATH = build_linux_compiler(
+            source_hash()
+        )
+
+except Exception as e:
+
+    st.error(f"Compiler build failed: {e}")
+    st.stop()
+
+
+# --------------------------------------------------
+# 6. Website heading
+# --------------------------------------------------
+
+st.title("⚙️ MiniC Compiler")
+
+st.caption(
+    "A mini compiler built in C — "
+    "Lexical Analysis → Syntax Analysis → "
+    "Semantic Analysis → Intermediate Code → "
+    "Optimization → Control Flow Graph → "
+    "Virtual Machine"
+)
+
+
+# --------------------------------------------------
+# 7. Default MiniC program
+# --------------------------------------------------
+
+DEFAULT_CODE = """int a = 2 + 3 * 4;
+int unused = 100 + 200;
 int b = 10;
+
 print(a);
 print(b);
 
@@ -24,105 +142,288 @@ if (a > 5) {
 
 int i = 0;
 int sum = 0;
+
 while (i < 5) {
     sum = sum + i;
     i = i + 1;
 }
+
 print(sum);
 """
 
-# Path to the compiled C executable (built with gcc, see README)
-COMPILER_PATH = os.path.join(os.path.dirname(__file__), "minicompiler")
 
-code = st.text_area("Write your MiniC program here:", value=DEFAULT_CODE, height=300)
+# --------------------------------------------------
+# 8. Source code editor
+# --------------------------------------------------
 
-run_btn = st.button("▶️ Compile & Run", type="primary")
+st.subheader("Source Code (MiniC)")
 
-def parse_sections(raw_output: str) -> dict:
-    """Split the compiler's stdout into sections using the ===MARKER=== lines."""
+source_code = st.text_area(
+    "Write your MiniC program here:",
+    value=DEFAULT_CODE,
+    height=350
+)
+
+
+# --------------------------------------------------
+# 9. Separate compiler output into sections
+# --------------------------------------------------
+
+def parse_sections(output):
+
     sections = {}
-    current = None
-    buf = []
-    for line in raw_output.splitlines():
-        if line.startswith("===") and line.endswith("==="):
-            if current:
-                sections[current] = "\n".join(buf)
-            current = line.strip("=")
-            buf = []
-        else:
-            buf.append(line)
-    if current:
-        sections[current] = "\n".join(buf)
-    return sections
+    current_section = None
 
-if run_btn:
-    if not os.path.exists(COMPILER_PATH):
-        st.error(
-            f"Compiler executable not found at `{COMPILER_PATH}`.\n\n"
-            "Build it first by running this in a terminal, inside this folder:\n\n"
-            "```\ngcc -Wall -o minicompiler main.c lexer.c ast.c parser.c semantic.c codegen.c vm.c\n```"
+    for line in output.splitlines():
+
+        marker = line.strip()
+
+        if marker.startswith("===") and marker.endswith("==="):
+
+            current_section = marker.strip("=").strip()
+
+            sections[current_section] = []
+
+        elif current_section is not None:
+
+            sections[current_section].append(line)
+
+    return {
+        name: "\n".join(lines).strip()
+        for name, lines in sections.items()
+    }
+
+
+# --------------------------------------------------
+# 10. Compile and Run button
+# --------------------------------------------------
+
+if st.button("▶️ Compile & Run", type="primary"):
+
+    if not source_code.strip():
+
+        st.warning("Please enter a MiniC program.")
+
+    elif not os.path.isfile(COMPILER_PATH):
+
+        st.error("Compiler executable not found.")
+
+        st.code(
+            "gcc -Wall -Wextra -O2 "
+            "-o minicompiler.exe *.c",
+            language="bash"
         )
+
     else:
-        with tempfile.NamedTemporaryFile(mode="w", suffix=".mc", delete=False) as f:
-            f.write(code)
-            src_path = f.name
+
+        src_path = None
 
         try:
+
+            # Create a temporary MiniC source file
+
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                suffix=".mc",
+                delete=False,
+                encoding="utf-8"
+            ) as file:
+
+                file.write(source_code)
+
+                src_path = file.name
+
+            # Execute the MiniC compiler
+
             result = subprocess.run(
                 [COMPILER_PATH, src_path],
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=5,
+                cwd=BASE_DIR
             )
+
+            # Separate compiler output
+
             sections = parse_sections(result.stdout)
 
-            if result.returncode != 0 or result.stderr:
-                st.error("Compiler reported an error:")
-                st.code(result.stderr or "Unknown error", language="text")
+            # Display success or error
+
+            if result.returncode == 0:
+
+                st.success("Compilation successful!")
+
+            else:
+
+                st.error(
+                    result.stderr.strip()
+                    or "Compilation or execution failed."
+                )
+
+            # Create eight compiler tabs
 
             tabs = st.tabs([
-                "✅ Output", "🔤 Tokens", "🌳 AST", "🧠 Semantic",
-                "⚙️ IR", "🚀 Optimizer", "📉 Optimized IR", "🕸️ CFG",
+                "📤 Output",
+                "🔤 Tokens",
+                "🌳 AST",
+                "🔍 Semantic",
+                "📝 IR",
+                "⚡ Optimizer",
+                "✨ Optimized IR",
+                "🔗 CFG"
             ])
 
+            # Tab 1: Program output
+
             with tabs[0]:
+
                 st.subheader("Program Output")
-                st.code(sections.get("OUTPUT", "(no output)"), language="text")
+
+                st.code(
+                    sections.get(
+                        "OUTPUT",
+                        "No output available."
+                    ) or "No output.",
+                    language="text"
+                )
+
+            # Tab 2: Lexical analysis
 
             with tabs[1]:
-                st.subheader("Module 1: Lexical Analyzer — Tokens")
-                st.code(sections.get("TOKENS", ""), language="text")
+
+                st.subheader("Tokens (Lexical Analysis)")
+
+                st.code(
+                    sections.get(
+                        "TOKENS",
+                        "No tokens available."
+                    ),
+                    language="text"
+                )
+
+            # Tab 3: Syntax analysis
 
             with tabs[2]:
-                st.subheader("Module 2: Syntax Analyzer — Abstract Syntax Tree")
-                st.code(sections.get("AST", ""), language="text")
+
+                st.subheader("Abstract Syntax Tree")
+
+                st.code(
+                    sections.get(
+                        "AST",
+                        "No AST available."
+                    ),
+                    language="text"
+                )
+
+            # Tab 4: Semantic analysis
 
             with tabs[3]:
-                st.subheader("Module 3: Semantic Analyzer")
-                st.code(sections.get("SEMANTIC", ""), language="text")
+
+                st.subheader("Semantic Analysis")
+
+                st.code(
+                    sections.get(
+                        "SEMANTIC",
+                        "No semantic information available."
+                    ),
+                    language="text"
+                )
+
+            # Tab 5: Intermediate representation
 
             with tabs[4]:
-                st.subheader("Module 4: Code Generator — Intermediate Representation (IR)")
-                st.code(sections.get("IR", ""), language="text")
+
+                st.subheader("Intermediate Code")
+
+                st.code(
+                    sections.get(
+                        "IR",
+                        "No intermediate code available."
+                    ),
+                    language="text"
+                )
+
+            # Tab 6: Optimizer
 
             with tabs[5]:
-                st.subheader("Module 5: Optimizer — Report")
-                st.code(sections.get("OPTIMIZER", ""), language="text")
-                st.caption("Constant folding pre-computes constant expressions (e.g. 2+3*4 → 14). "
-                           "Dead code elimination removes instructions whose result is never used.")
+
+                st.subheader("Optimization Report")
+
+                st.caption(
+                    "Folds safe constant expressions and "
+                    "removes unused temporary instructions "
+                    "when safe. Variable stores and potentially "
+                    "trapping operations are preserved."
+                )
+
+                st.code(
+                    sections.get(
+                        "OPTIMIZER",
+                        "No optimization report available."
+                    ),
+                    language="text"
+                )
+
+            # Tab 7: Optimized intermediate code
 
             with tabs[6]:
-                st.subheader("IR After Optimization")
-                st.code(sections.get("OPTIMIZED_IR", ""), language="text")
+
+                st.subheader("Optimized Intermediate Code")
+
+                st.code(
+                    sections.get(
+                        "OPTIMIZED_IR",
+                        "No optimized code available."
+                    ),
+                    language="text"
+                )
+
+            # Tab 8: Control flow graph
 
             with tabs[7]:
-                st.subheader("Control Flow Graph (Basic Blocks + Edges)")
-                st.code(sections.get("CFG", ""), language="text")
+
+                st.subheader("Control Flow Graph")
+
+                st.code(
+                    sections.get(
+                        "CFG",
+                        "No CFG available."
+                    ),
+                    language="text"
+                )
 
         except subprocess.TimeoutExpired:
-            st.error("Program took too long to run (possible infinite loop).")
+
+            st.error(
+                "Execution timed out after 5 seconds. "
+                "Check for infinite loops."
+            )
+
+        except OSError as e:
+
+            st.error(f"Unable to execute compiler: {e}")
+
+        except Exception as e:
+
+            st.error(f"Unexpected error: {e}")
+
         finally:
-            os.unlink(src_path)
+
+            if src_path and os.path.exists(src_path):
+
+                os.unlink(src_path)
+
+
+# --------------------------------------------------
+# 11. Current compiler limitations
+# --------------------------------------------------
 
 st.divider()
-st.caption("MiniC supports: int declarations, arithmetic (+ - * / %), comparisons, && || !, if/else, while, for, print(), and { } blocks.")
+
+st.caption(
+    "Current limits: Identifiers up to 255 characters | "
+    "No nested variable scopes | "
+    "No short-circuit logical evaluation"
+)

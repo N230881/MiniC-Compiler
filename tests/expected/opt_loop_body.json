@@ -1,0 +1,13 @@
+{
+  "description": "constants inside a loop body fold; the loop still runs correctly",
+  "source": "tests/cases/opt_loop_body.mc",
+  "category": "optimizer",
+  "kind": "ok",
+  "output": [
+    "30"
+  ],
+  "optimizer": {
+    "folded": 1,
+    "eliminated": 2
+  }
+}
