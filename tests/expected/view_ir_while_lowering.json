@@ -1,0 +1,22 @@
+{
+  "description": "while lowers to a start label, a false-exit and a back-edge",
+  "source": "tests/cases/view_ir_while_lowering.mc",
+  "category": "codegen",
+  "kind": "ok",
+  "output": [],
+  "ir": [
+    "  t0 = 0",
+    "  i = t0",
+    "L0:",
+    "  t1 = i",
+    "  t2 = 2",
+    "  t3 = t1 < t2",
+    "  if_false t3 goto L1",
+    "  t4 = i",
+    "  t5 = 1",
+    "  t6 = t4 + t5",
+    "  i = t6",
+    "  goto L0",
+    "L1:"
+  ]
+}

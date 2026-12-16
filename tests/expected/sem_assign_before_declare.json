@@ -1,0 +1,9 @@
+{
+  "description": "assigning a variable before declaring it",
+  "source": "tests/cases/sem_assign_before_declare.mc",
+  "category": "semantic_error",
+  "kind": "semantic_error",
+  "stderr_contains": [
+    "Semantic error at line 1: variable 'y' assigned before declaration"
+  ]
+}

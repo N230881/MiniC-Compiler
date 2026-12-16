@@ -1,0 +1,15 @@
+{
+  "description": "existing tests/test2_optimizer.mc sample",
+  "source": "tests/test2_optimizer.mc",
+  "category": "samples",
+  "kind": "ok",
+  "output": [
+    "14",
+    "10",
+    "1"
+  ],
+  "optimizer": {
+    "folded": 3,
+    "eliminated": 6
+  }
+}

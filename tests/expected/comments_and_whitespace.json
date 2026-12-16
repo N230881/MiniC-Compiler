@@ -1,0 +1,9 @@
+{
+  "description": "// comments, blank lines, tabs and code on one line are handled",
+  "source": "tests/cases/comments_and_whitespace.mc",
+  "category": "lexer",
+  "kind": "ok",
+  "output": [
+    "3"
+  ]
+}

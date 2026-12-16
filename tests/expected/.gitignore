@@ -1,0 +1,9 @@
+# Generated compiler executables
+minicompiler.exe
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Temporary test logs
+step15-results.txt

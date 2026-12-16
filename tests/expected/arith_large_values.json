@@ -1,0 +1,12 @@
+{
+  "description": "values near the 32-bit int limits that do not overflow",
+  "source": "tests/cases/arith_large_values.mc",
+  "category": "arithmetic",
+  "kind": "ok",
+  "output": [
+    "2147483647",
+    "2147483646",
+    "-2147483648",
+    "2147395600"
+  ]
+}

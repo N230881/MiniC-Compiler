@@ -1,0 +1,25 @@
+{
+  "description": "unary, comparison and logical operators fold too",
+  "source": "tests/cases/opt_fold_unary_and_logic.mc",
+  "category": "optimizer",
+  "kind": "ok",
+  "output": [
+    "6",
+    "2",
+    "0"
+  ],
+  "optimizer": {
+    "folded": 10,
+    "eliminated": 17
+  },
+  "ir_instructions": 23,
+  "optimized_ir_instructions": 6,
+  "optimized_ir": [
+    "  t5 = 6",
+    "  print t5",
+    "  t12 = 2",
+    "  print t12",
+    "  t19 = 0",
+    "  print t19"
+  ]
+}

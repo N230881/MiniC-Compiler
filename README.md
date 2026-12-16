@@ -463,7 +463,7 @@ int x = 10;
 print(x);
 ```
 
-does not need to retain the computation for `unused`.
+does not need to keep the separate `100` and `200` loads or the addition: they are folded into `300`, and the now-unused temporaries are removed. The store `unused = 300` itself is kept, because DCE only removes unused temporaries, not stores to unused variables.
 
 ---
 
@@ -767,8 +767,15 @@ MiniC-Compiler/
 │   └── 09-output.png
 │
 ├── tests/
+│   ├── run_tests.py
+│   ├── minic_harness/
+│   ├── cases/
+│   ├── expected/
 │   ├── test1.mc
 │   └── test2_optimizer.mc
+│
+├── .github/workflows/tests.yml
+├── TESTING_GUIDE.md
 │
 ├── Compiler_Construction_Guide.md
 │
@@ -850,34 +857,39 @@ http://localhost:8501
 ---
 
 
-# 🧪 Test Programs
+# 🧪 Testing
 
-The repository includes test programs designed to exercise different compiler stages.
+MiniC has an automated test suite: [`tests/run_tests.py`](tests/run_tests.py).
+It uses only the Python standard library and a C compiler.
 
-## `test1.mc`
+```bash
+python3 tests/run_tests.py        # Linux / macOS
+python tests\run_tests.py         # Windows PowerShell (GCC from MSYS2/MinGW on PATH)
+```
 
-Exercises:
+One command does all of this:
 
-* Variable declarations
-* Initialization
-* Arithmetic
-* Operator precedence
-* Conditional statements
-* Loops
-* Printing
+1. **Build:** builds the compiler from every `*.c` file with `gcc -Wall -Wextra -O2` into a temporary folder.
+2. **Fixture cases:** runs every case in `tests/expected/*.json` and checks the exact program output, the exit code, the stage where an error stops the compiler, and the error message. The cases cover:
+   * arithmetic and precedence
+   * assignments
+   * conditionals and loops
+   * syntax, lexer and semantic errors
+   * runtime errors
+   * timeouts for endless loops
+3. **Optimizer and CFG checks** on every compiled program:
+   * folded values are correct
+   * no constant expression is left unfolded
+   * no unused temporary is left after dead-code elimination (DCE)
+   * the printed CFG matches an independent leader-algorithm check
+   * the unoptimized IR, run by a Python reference interpreter, prints the same output as the optimized program run by the VM
+4. **Differential test:** compiles 200 seeded random programs with both MiniC and GCC and compares their output.
 
-## `test2_optimizer.mc`
+The command exits with code `0` only when every required check passes. GitHub Actions runs the same command on every push and pull request. A second CI job runs the suite under AddressSanitizer and UBSan. Known bugs are reported as `XFAIL` rather than hidden.
 
-Exercises:
+See [`TESTING_GUIDE.md`](TESTING_GUIDE.md) for the options, the fixture format, how to debug a failure, and how to add tests.
 
-* Constant folding
-* Dead code elimination
-* Optimized IR
-* Conditional execution
-* VM execution
-* Optimizer statistics
-
-Run:
+The original sample programs still work on their own:
 
 ```bash
 ./minicompiler tests/test1.mc
@@ -899,7 +911,8 @@ MiniC demonstrates practical implementation of:
 ✓ Three-Address Code
 ✓ Temporary / Label Generation
 ✓ Constant Folding
-✓ Dead Code Elimination
+✓ Dead Code Elimination (unused temporaries)
+✓ Automated Regression + Differential Testing
 ✓ Basic Blocks
 ✓ Control Flow Graphs
 ✓ Custom Virtual Machine
@@ -989,7 +1002,7 @@ The goal is to make compiler internals **understandable, executable, and inspect
 * [ ] Interactive CFG visualization
 * [ ] IR before/after comparison
 * [ ] Syntax highlighting
-* [ ] Automated regression suite
+* [x] Automated regression suite
 * [ ] Compiler benchmarking
 
 ---
@@ -1032,9 +1045,10 @@ gcc -Wall -o minicompiler *.c
 Test:
 
 ```bash
-./minicompiler tests/test1.mc
-./minicompiler tests/test2_optimizer.mc
+python3 tests/run_tests.py
 ```
+
+Add a test case in `tests/cases/` and `tests/expected/` for every bug you fix (see `TESTING_GUIDE.md`).
 
 Then commit your changes and open a pull request.
 

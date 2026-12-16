@@ -1,0 +1,7 @@
+{
+    "description": "if (0) { print(1 / 0); } should skip the division and print 7",
+    "source": "tests/cases/known_unreachable_division_by_zero.mc",
+    "category": "known_issue",
+    "kind": "ok",
+    "output": ["7"]
+}

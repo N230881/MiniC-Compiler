@@ -1,0 +1,22 @@
+{
+  "description": "exact AST shape for precedence (a + b * 2)",
+  "source": "tests/cases/view_ast.mc",
+  "category": "parser",
+  "kind": "ok",
+  "output": [
+    "5"
+  ],
+  "ast": [
+    "Program",
+    "  Decl int a",
+    "    Num 1",
+    "  Decl int b",
+    "    Num 2",
+    "  Print",
+    "    BinOp '+'",
+    "      Var a",
+    "      BinOp '*'",
+    "        Var b",
+    "        Num 2"
+  ]
+}

@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 #include "semantic.h"
-
+#include "minic_limits.h"
 #define MAX_SYMS 256
-static char symbols[MAX_SYMS][64];
+static char symbols[MAX_SYMS][IDENT_CAPACITY];
 static int symCount = 0;
 static int errors = 0;
 

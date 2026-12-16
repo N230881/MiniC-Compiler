@@ -1,5 +1,6 @@
 #ifndef AST_H
 #define AST_H
+#include "minic_limits.h"
 
 typedef enum {
     N_NUM, N_VAR, N_BINOP, N_UNOP,
@@ -10,7 +11,7 @@ typedef enum {
 typedef struct Node {
     NodeType type;
     char op[3];
-    char name[64];
+    char name[IDENT_CAPACITY];
     int ival;
     struct Node *a, *b, *c, *d;
     struct Node **stmts;

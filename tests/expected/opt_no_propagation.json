@@ -1,0 +1,16 @@
+{
+  "description": "values loaded from variables are not folded (no constant propagation)",
+  "source": "tests/cases/opt_no_propagation.mc",
+  "category": "optimizer",
+  "kind": "ok",
+  "output": [
+    "0"
+  ],
+  "optimizer": {
+    "folded": 0,
+    "eliminated": 0
+  },
+  "optimized_ir_contains": [
+    "t3 = t1 * t2"
+  ]
+}

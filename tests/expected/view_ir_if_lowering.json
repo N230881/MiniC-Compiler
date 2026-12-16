@@ -1,0 +1,22 @@
+{
+  "description": "if/else lowers to if_false, goto and two labels",
+  "source": "tests/cases/view_ir_if_lowering.mc",
+  "category": "codegen",
+  "kind": "ok",
+  "output": [
+    "1"
+  ],
+  "ir": [
+    "  t0 = 1",
+    "  x = t0",
+    "  t1 = x",
+    "  if_false t1 goto L0",
+    "  t2 = 1",
+    "  print t2",
+    "  goto L1",
+    "L0:",
+    "  t3 = 2",
+    "  print t3",
+    "L1:"
+  ]
+}

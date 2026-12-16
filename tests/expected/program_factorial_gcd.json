@@ -1,0 +1,10 @@
+{
+  "description": "factorial of 10 and gcd(1071, 462) by Euclid",
+  "source": "tests/cases/program_factorial_gcd.mc",
+  "category": "programs",
+  "kind": "ok",
+  "output": [
+    "3628800",
+    "21"
+  ]
+}

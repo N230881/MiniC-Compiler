@@ -1,0 +1,15 @@
+{
+  "description": "for with a declared counter, an existing counter, and zero iterations",
+  "source": "tests/cases/loop_for.mc",
+  "category": "loops",
+  "kind": "ok",
+  "output": [
+    "0",
+    "1",
+    "4",
+    "5",
+    "3",
+    "1",
+    "0"
+  ]
+}

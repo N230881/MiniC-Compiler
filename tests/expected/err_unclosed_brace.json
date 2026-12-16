@@ -1,0 +1,11 @@
+{
+  "description": "a block that is never closed",
+  "source": "tests/cases/err_unclosed_brace.mc",
+  "category": "syntax_error",
+  "kind": "error",
+  "exit_code": 1,
+  "stopped_in": "AST",
+  "stderr_contains": [
+    "Parse error"
+  ]
+}

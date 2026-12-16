@@ -1,0 +1,13 @@
+{
+  "description": "* binds tighter than +, parentheses override, - is left-associative",
+  "source": "tests/cases/arith_precedence.mc",
+  "category": "arithmetic",
+  "kind": "ok",
+  "output": [
+    "14",
+    "20",
+    "3",
+    "26",
+    "2"
+  ]
+}

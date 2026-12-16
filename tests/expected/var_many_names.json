@@ -1,0 +1,9 @@
+{
+  "description": "identifiers with underscores, digits and keyword-like prefixes",
+  "source": "tests/cases/var_many_names.mc",
+  "category": "assignment",
+  "kind": "ok",
+  "output": [
+    "15"
+  ]
+}

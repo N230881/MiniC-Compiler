@@ -1,0 +1,16 @@
+{
+  "description": "primes below 20 by trial division",
+  "source": "tests/cases/program_primes.mc",
+  "category": "programs",
+  "kind": "ok",
+  "output": [
+    "2",
+    "3",
+    "5",
+    "7",
+    "11",
+    "13",
+    "17",
+    "19"
+  ]
+}

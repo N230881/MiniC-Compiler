@@ -1,0 +1,9 @@
+{
+  "description": "undeclared variable inside a loop condition",
+  "source": "tests/cases/sem_error_in_condition.mc",
+  "category": "semantic_error",
+  "kind": "semantic_error",
+  "stderr_contains": [
+    "line 2: variable 'j' used before declaration"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+    "description": "Division by zero with a variable is caught during execution",
+    "source": "tests/cases/rt_division_by_zero.mc",
+    "category": "runtime_error",
+    "kind": "error",
+    "exit_code": 1,
+    "stopped_in": "OUTPUT",
+    "stderr_contains": ["division by zero"]
+}

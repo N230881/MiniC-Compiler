@@ -1,0 +1,12 @@
+{
+  "description": "declaration with and without initialiser, reassignment, self-reference",
+  "source": "tests/cases/var_declare_assign.mc",
+  "category": "assignment",
+  "kind": "ok",
+  "output": [
+    "0",
+    "15",
+    "10",
+    "15"
+  ]
+}

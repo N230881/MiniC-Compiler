@@ -1,0 +1,9 @@
+{
+  "description": "nested loops with a condition inside",
+  "source": "tests/cases/loop_nested.mc",
+  "category": "loops",
+  "kind": "ok",
+  "output": [
+    "20"
+  ]
+}

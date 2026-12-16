@@ -1,0 +1,9 @@
+{
+  "description": "declaring the same name twice",
+  "source": "tests/cases/sem_redeclare.mc",
+  "category": "semantic_error",
+  "kind": "semantic_error",
+  "stderr_contains": [
+    "Semantic error at line 2: variable 'a' already declared"
+  ]
+}

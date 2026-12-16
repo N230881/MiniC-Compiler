@@ -1,0 +1,32 @@
+{
+  "description": "exact token stream including two-character operators",
+  "source": "tests/cases/view_tokens.mc",
+  "category": "lexer",
+  "kind": "ok",
+  "output": [
+    "10"
+  ],
+  "tokens": [
+    "INT int",
+    "IDENT x",
+    "ASSIGN =",
+    "NUMBER 10",
+    "SEMI ;",
+    "IF if",
+    "LPAREN (",
+    "IDENT x",
+    "GE >=",
+    "NUMBER 2",
+    "AND &&",
+    "IDENT x",
+    "NE !=",
+    "NUMBER 3",
+    "RPAREN )",
+    "PRINT print",
+    "LPAREN (",
+    "IDENT x",
+    "RPAREN )",
+    "SEMI ;",
+    "EOF EOF"
+  ]
+}
